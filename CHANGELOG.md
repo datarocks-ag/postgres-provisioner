@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Tested against PostgreSQL 19** — the integration tests now also run against PostgreSQL 19 in CI.
 - **`docker-compose.yaml` uses PostgreSQL 19** — the volume is now mounted at `/var/lib/postgresql`, as the images from 18 on expect (`PGDATA` is `/var/lib/postgresql/<major>/docker`). An existing `pgdata` volume from 16 is not upgraded; recreate it with `docker compose down -v`.
+- **CI tokens are read-only by default** — workflow jobs get a read-only `GITHUB_TOKEN`; only GoReleaser and a new coverage-badge job on `develop` can write. Jobs running third-party actions (Codecov, Trivy) can no longer push. `.golangci.yml` drops the v1-only `issues.exclude-dirs`, so `golangci-lint config verify` passes. CI only; the binary and image are unchanged.
 
 ## [2.1.0] - 2026-11-15
 
